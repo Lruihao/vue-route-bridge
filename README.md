@@ -101,6 +101,30 @@ export default {
 </script>
 ```
 
+#### Loading State
+
+The `<RouteBridge>` component shows a CSS spinner overlay before the iframe loads, then fades in the iframe content. You can customize the loading content via the `loading` slot:
+
+**Vue 3:**
+
+```vue
+<RouteBridge :src="iframeUrl" event-type="MY_APP_ROUTE_CHANGE">
+  <template #loading>
+    <div class="my-loader">Loading application...</div>
+  </template>
+</RouteBridge>
+```
+
+**Vue 2:**
+
+```vue
+<RouteBridge :src="iframeUrl" event-type="MY_APP_ROUTE_CHANGE">
+  <template #loading>
+    <div class="my-loader">Loading application...</div>
+  </template>
+</RouteBridge>
+```
+
 ## API
 
 ### `createChildGuard(router, options?)`
@@ -153,10 +177,16 @@ Renders an iframe and automatically manages route synchronization.
 - `targetOrigin`: Origin for message validation
 - `iframeClass`: iframe CSS class
 - `iframeTitle`: iframe title attribute
+- `loadingDuration`: Loading fade-in transition duration in ms, default `300`
+
+**Slots:**
+
+- `loading`: Custom loading content, replaces the default CSS spinner
 
 **Events:**
 
 - `route-change`: Emitted when a child app route change is received
+- `iframe-load`: Emitted when the iframe finishes loading
 
 ## License
 
